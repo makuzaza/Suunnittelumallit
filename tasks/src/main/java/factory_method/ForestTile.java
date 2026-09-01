@@ -6,7 +6,7 @@ public class ForestTile implements Tile {
         return 'F';
     }
     @Override
-    public String getDescription() {
+    public String getType() {
         return "Forest";
     }
     @Override

@@ -6,7 +6,7 @@ public class WaterTile implements Tile {
         return 'W';
     }
     @Override
-    public String getDescription() {
+    public String getType() {
         return "Water";
     }
     @Override

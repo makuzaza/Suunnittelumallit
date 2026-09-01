@@ -6,7 +6,7 @@ public class BuildingTile implements Tile {
         return 'B';
     }
     @Override
-    public String getDescription() {
+    public String getType() {
         return "Building";
     }
     @Override

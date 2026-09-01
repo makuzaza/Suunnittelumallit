@@ -2,6 +2,6 @@ package factory_method;
 
 public interface Tile {
     char getCharacter();
-    String getDescription();
+    String getType();
     void action();
 }

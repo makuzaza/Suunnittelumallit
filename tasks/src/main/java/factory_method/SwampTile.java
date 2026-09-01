@@ -6,7 +6,7 @@ public class SwampTile  implements Tile {
         return 'S';
     }
     @Override
-    public String getDescription() {
+    public String getType() {
         return "Swamp";
     }
     @Override
