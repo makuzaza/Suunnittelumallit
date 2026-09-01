@@ -7,8 +7,8 @@ public class TextFieldA extends TextField {
 
     @Override
     public void display() {
-        System.out.println("+----------------------+");
+        System.out.println("[____________________]");
         System.out.println("| " + text);
-        System.out.println("+----------------------+");
+        System.out.println("[____________________]");
     }
 }

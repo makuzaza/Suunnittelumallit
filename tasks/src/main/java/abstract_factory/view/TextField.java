@@ -1,15 +1,7 @@
 package abstract_factory.view;
 
-public abstract class TextField {
-    protected String text;
+public abstract class TextField extends UIElement {
     public TextField(String text) {
-        this.text = text;
+        super(text);
     }
-    public String getText() {
-        return text;
-    }
-    public void setText(String text) {
-        this.text = text;
-    }
-    public abstract void display();
 }
