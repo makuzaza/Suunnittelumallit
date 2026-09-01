@@ -25,6 +25,10 @@ public class Department extends OrgComponent {
         return children.get(index);
     }
 
+    public List<OrgComponent> getChildren() {
+        return children;
+    }
+
     @Override
     public double getTotalSalary() {
         double sum = 0;
@@ -37,11 +41,11 @@ public class Department extends OrgComponent {
     @Override
     public String toXml() {
         StringBuilder sb = new StringBuilder();
-        sb.append("<Department>\n");
+        sb.append("<department name=\"").append(name).append("\">\n");
         for (OrgComponent child : children) {
             sb.append(child.toXml());
         }
-        sb.append("</Department>\n");
+        sb.append("</department>\n");
         return sb.toString();
     }
 }

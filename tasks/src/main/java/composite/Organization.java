@@ -16,6 +16,12 @@ public class Organization {
     }
 
     public String toXml() {
-        return "<organization>" + root.toXml() + "</organization>";
+        StringBuilder sb = new StringBuilder();
+        sb.append("<organization name=\"").append(root.getName()).append("\">\n");
+        for (OrgComponent child : root.getChildren()) {
+            sb.append(child.toXml());
+        }
+        sb.append("</organization>");
+        return sb.toString();
     }
 }

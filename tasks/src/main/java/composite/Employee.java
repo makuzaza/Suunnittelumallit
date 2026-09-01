@@ -15,7 +15,7 @@ public class Employee extends OrgComponent {
 
     @Override
     public String toXml() {
-        return "<employee name=\"" + name + "\" salary=\"" + salary + "\"/>";
+        return "<employee name=\"" + name + "\" salary=\"" + salary + "\"/>\n";
     }
 
     @Override

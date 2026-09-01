@@ -20,5 +20,9 @@ public class Main {
 
         System.out.println("Total salary: " + org.getTotalSalary());
         System.out.println(org.toXml());
+
+        dev.remove(bob);
+        System.out.println("Total salary after removing Bob: " + org.getTotalSalary());
+        System.out.println(org.toXml());
     }
 }
