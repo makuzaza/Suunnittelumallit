@@ -30,7 +30,7 @@ public class DiceGame extends Game {
         roundsPlayed++;
 
         System.out.println("Turn " + roundsPlayed +
-                ": Player " + player + " rolled " + roll);
+                ": Player " + (player + 1) + " rolled " + roll);
     }
 
     @Override
@@ -42,8 +42,18 @@ public class DiceGame extends Game {
         System.out.println("\nGame over!");
         System.out.println("Final scores:");
         for (int i = 0; i < scores.length; i++) {
-            System.out.println("Player " + i + ": " + scores[i]);
+            System.out.println("Player " + (i + 1) + ": " + scores[i]);
         }
-        System.out.println("Winner is player " + best + " with score " + scores[best]);
+
+        int tieCount = 0;
+        String tied = "";
+        for (int i = 0; i < scores.length; i++) {
+            if (scores[i] == scores[best]) { tieCount++; tied += "Player " + (i + 1) + " "; }
+        }
+        if (tieCount > 1) {
+            System.out.println("It's a tie between: " + tied.trim());
+        } else {
+            System.out.println("Winner is Player " + (best + 1) + " with score " + scores[best]);
+        }
     }
 }
