@@ -2,16 +2,29 @@ package memento;
 
 import java.util.ArrayList;
 import java.util.List;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 
 public class Controller {
     private Model model;
     private Gui gui;
-    private List<IMemento> history; // Memento history
+    private ObservableList<IMemento> history;
+    private List<IMemento> redoHistory;
 
     public Controller(Gui gui) {
         this.model = new Model();
         this.gui = gui;
-        this.history = new ArrayList<>();
+        this.history = FXCollections.observableArrayList();
+        this.redoHistory = new ArrayList<>();
+    }
+
+    public ObservableList<IMemento> getHistory() {
+        return history;
+    }
+
+    public void restoreFromHistory(IMemento memento) {
+        model.restoreState(memento);
+        gui.updateGui();
     }
 
     public void setOption(int optionNumber, int choice) {
@@ -35,8 +48,19 @@ public class Controller {
     public void undo() {
         if (!history.isEmpty()) {
             System.out.println("Memento found in history");
+            redoHistory.add(model.createMemento());
             IMemento previousState = history.remove(history.size() - 1);
             model.restoreState(previousState);
+            gui.updateGui();
+        }
+    }
+
+    public void redo() {
+        if (!redoHistory.isEmpty()) {
+            System.out.println("Redo state found");
+            history.add(model.createMemento());
+            IMemento nextState = redoHistory.remove(redoHistory.size() - 1);
+            model.restoreState(nextState);
             gui.updateGui();
         }
     }
@@ -44,5 +68,6 @@ public class Controller {
     private void saveToHistory() {
         IMemento currentState = model.createMemento();
         history.add(currentState);
+        redoHistory.clear();
     }
 }

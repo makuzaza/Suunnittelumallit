@@ -44,7 +44,7 @@ public class Gui extends Application {
         hBox.setMargin(colorBox3.getRectangle(), insets);
 
 
-        Label label = new Label("Press Ctrl-Z to undo the last change.");
+        Label label = new Label("Press Ctrl-Z to undo, Ctrl-Y to redo.");
         label.setPadding(insets);
 
         // create a VBox that contains the HBox and the CheckBox
@@ -58,16 +58,19 @@ public class Gui extends Application {
         Scene scene = new Scene(vBox);
         scene.setOnKeyPressed(event -> {
             if (event.isControlDown() && event.getCode() == KeyCode.Z) {
-                // Ctrl-Z: undo
                 System.out.println("Undo key combination pressed");
                 controller.undo();
+            } else if (event.isControlDown() && event.getCode() == KeyCode.Y) {
+                System.out.println("Redo key combination pressed");
+                controller.redo();
             }
         });
-
 
         stage.setScene(scene);
         stage.setTitle("Memento Pattern Example");
         stage.show();
+
+        new HistoryWindow(controller).show();
     }
 
     public void updateGui() {
