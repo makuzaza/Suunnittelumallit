@@ -47,21 +47,23 @@ public class Controller {
 
     public void undo() {
         if (!history.isEmpty()) {
-            System.out.println("Memento found in history");
             redoHistory.add(model.createMemento());
             IMemento previousState = history.remove(history.size() - 1);
             model.restoreState(previousState);
             gui.updateGui();
+            System.out.println("Undo performed");
+            printHistory();
         }
     }
 
     public void redo() {
         if (!redoHistory.isEmpty()) {
-            System.out.println("Redo state found");
             history.add(model.createMemento());
             IMemento nextState = redoHistory.remove(redoHistory.size() - 1);
             model.restoreState(nextState);
             gui.updateGui();
+            System.out.println("Redo performed");
+            printHistory();
         }
     }
 
@@ -69,5 +71,15 @@ public class Controller {
         IMemento currentState = model.createMemento();
         history.add(currentState);
         redoHistory.clear();
+        printHistory();
+    }
+
+    private void printHistory() {
+        System.out.print("history: [");
+        for (int i = 0; i < history.size(); i++) {
+            System.out.print(history.get(i).getStateDescription());
+            if (i < history.size() - 1) System.out.print(", ");
+        }
+        System.out.println("]  redoHistory size: " + redoHistory.size());
     }
 }

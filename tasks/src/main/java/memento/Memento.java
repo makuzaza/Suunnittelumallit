@@ -25,8 +25,15 @@ public class Memento implements IMemento {
         return isSelected;
     }
 
+    private static final String[] COLOR_NAMES = {"Red", "Blue", "Yellow"};
+
     @Override
     public String getLabel() {
         return "Saved at " + timestamp.format(FORMATTER);
+    }
+
+    @Override
+    public String getStateDescription() {
+        return "[" + COLOR_NAMES[options[0]] + ", " + COLOR_NAMES[options[1]] + ", " + COLOR_NAMES[options[2]] + "]";
     }
 }
