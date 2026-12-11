@@ -7,6 +7,35 @@ All implementations are in Java under [`tasks/src/main/java/`](tasks/src/main/ja
 
 ---
 
+## How to run
+
+**Requirements:** Java 17+, Maven 3.6+
+
+**Clone the repo:**
+```bash
+git clone https://github.com/makuzaza/Suunnittelumallit.git
+cd Suunnittelumallit
+```
+
+**Run from IntelliJ IDEA (recommended):**
+1. Open the project root in IntelliJ IDEA
+2. Navigate to the assignment folder under `tasks/src/main/java/<pattern>/`
+3. Open `Main.java` and click the green run button
+
+**Run from the command line:**
+```bash
+mvn compile exec:java -Dexec.mainClass="<package>.Main"
+```
+Replace `<package>` with the pattern folder name, e.g.:
+```bash
+mvn compile exec:java -Dexec.mainClass="factory_method.Main"
+mvn compile exec:java -Dexec.mainClass="observer.Main"
+```
+
+> Assignments using JavaFX (e.g. `command`, `mediator`, `memento`, `flyweight`) require JavaFX on the module path. Running them through IntelliJ IDEA handles this automatically.
+
+---
+
 ## Overview
 
 | # | Pattern | Type | Folder |
